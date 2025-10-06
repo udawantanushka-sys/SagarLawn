@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="shortcut icon" href="assets/Logo.png" type="image/x-icon">
+  <title>Admin Login | Sagar Lawns</title>
+  <link rel="stylesheet" href="src/output.css" />
+</head>
+<body class="h-screen flex">
+
+  <!-- Left Side: Image Slider -->
+  <div class="w-1/2 h-screen relative overflow-hidden">
+    <div class="absolute inset-0 w-full h-full bg-black opacity-50 z-10"></div>
+    <div id="slider-container" class="w-full h-full absolute inset-0 flex">
+      <img id="currentImage" src="Images/Img1.jpg" class="w-full h-full object-cover transition-transform duration-1000 ease-in-out">
+    </div>
+  </div>
+
+  <!-- Right Side: Admin Login -->
+  <div class="w-1/2 flex items-center justify-center bg-white p-12 shadow-xl">
+    <div class="max-w-md w-full">
+      <!-- Logo -->
+      <div class="flex justify-center mb-6">
+<img src="assets/Logo.png" alt="Logo" class="h-28 w-28 md:h-32 md:w-32 object-contain rounded-full shadow-lg border-4 border-white" />
+      </div>
+
+      <!-- Admin Login Form -->
+      <div id="adminLoginForm">
+        <h2 class="text-center text-3xl font-bold text-gray-800 mb-6">Admin Login</h2>
+        <form class="flex flex-col gap-5">
+          <input type="text" name="admin_username" placeholder="Admin Username" class="w-full px-4 py-2 border rounded-lg" required>
+          <input type="password" name="admin_password" placeholder="Password" class="w-full px-4 py-2 border rounded-lg" required>
+          <button 
+  type="button" 
+  onclick="adminLogin()" 
+  class="w-full py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition duration-300 shadow-md"
+>
+  Log In
+</button>
+
+          
+                </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <!-- Modal -->
+<div id="modal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden z-50 transition-opacity duration-300 ease-in-out">
+  <div class="bg-white p-8 rounded-2xl shadow-2xl text-center max-w-md w-full transform scale-95 transition-transform duration-300 ease-in-out">
+    <div class="flex justify-center mb-4">
+      <svg class="w-12 h-12 text-red-500 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 17h.01M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14" />
+      </svg>
+    </div>
+    <h2 class="text-2xl font-bold text-gray-800 mb-2">Invalid Admin Credentials</h2>
+    <p class="text-gray-600 mb-4">Please check your username and password.</p>
+    <button onclick="closeModal()" class="px-6 py-2 bg-red-500 hover:bg-red-600 text-white rounded-full transition duration-300 shadow-md">
+      OK
+    </button>
+  </div>
+</div>
+
+
+  <!-- Script -->
+  <script>
+    // Image Slider
+    const images = ["Images/Img1.jpg", "Images/Img3.jpg", "Images/Img4.jpg", "Images/Img6.jpg"];
+    let index = 0;
+    const sliderContainer = document.getElementById("slider-container");
+
+    function changeImage() {
+      let newImage = document.createElement("img");
+      newImage.src = images[(index + 1) % images.length];
+      newImage.className = "w-full h-full object-cover absolute transition-transform duration-1000 ease-in-out";
+      newImage.style.transform = "translateX(100%)";
+      sliderContainer.appendChild(newImage);
+
+      setTimeout(() => {
+        newImage.style.transform = "translateX(0)";
+        sliderContainer.firstElementChild.style.transform = "translateX(-100%)";
+      }, 50);
+
+      setTimeout(() => {
+        sliderContainer.removeChild(sliderContainer.firstElementChild);
+      }, 1000);
+
+      index = (index + 1) % images.length;
+    }
+
+    setInterval(changeImage, 4000);
+
+    // Modal
+   function showModal(message) {
+  const modal = document.getElementById('modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('opacity-100', 'scale-100');
+}
+
+function closeModal() {
+  const modal = document.getElementById('modal');
+  modal.classList.add('hidden');
+}
+
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+    }
+
+    // Admin Login Handler
+    function adminLogin() {
+      const username = document.querySelector('input[name="admin_username"]').value;
+      const password = document.querySelector('input[name="admin_password"]').value;
+
+      // Simple check (replace with real server-side check)
+      if (username === "admin" && password === "admin123") {
+        window.location.href = "admin-dashboard.html";
+      } else {
+        showModal("Invalid Admin Credentials!");
+      }
+    }
+  </script>
+</body>
+</html>

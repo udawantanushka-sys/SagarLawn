@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Decoration & Lighting - Sagar Lawns</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to right, #f0fdf4, #fefce8);
+    }
+  </style>
+</head>
+<body class="text-gray-800 font-sans">
+
+  <!-- Header -->
+  <header class="bg-green-700 text-white p-6 text-center shadow-lg">
+    <h1 class="text-4xl font-bold">Sagar Lawns</h1>
+    <p class="text-lg mt-1">Decoration & Lighting</p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto py-10 px-6 space-y-10">
+
+    <!-- Intro Section -->
+    <section class="text-center space-y-4">
+      <h2 class="text-3xl font-bold text-green-800">✨ Elegant Decor & Professional Lighting</h2>
+      <p class="text-lg">
+        Transform your events into visual spectacles with our expert in-house decoration and lighting services.
+      </p>
+    </section>
+
+    <!-- Image Grid -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+      <img src="Images/decor.jpeg" alt="Stage Decor" class="rounded-lg shadow-md object-cover h-48 w-full">
+      <img src="Images/Img1.jpg" alt="Lighting Setup" class="rounded-lg shadow-md object-cover h-48 w-full">
+      <img src="Images/decor2.jpeg" alt="Floral Decor" class="rounded-lg shadow-md object-cover h-48 w-full">
+      <img src="Images/Img3.jpg" alt="Outdoor Lighting" class="rounded-lg shadow-md object-cover h-48 w-full">
+    </section>
+
+    <!-- Features Section -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">Theme-Based Decor</h3>
+        <p>Choose from a variety of traditional and modern themes including floral, royal, rustic, and more.</p>
+      </div>
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">Stage & Mandap Setup</h3>
+        <p>Customizable mandap and stage decorations with stunning backdrops and elegant drapery.</p>
+      </div>
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">Ambient Lighting</h3>
+        <p>Beautiful mood lighting and spotlight setups for indoor and outdoor spaces, perfect for evening events.</p>
+      </div>
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">In-House Team</h3>
+        <p>Only in-house decorators allowed to ensure consistent quality, timely setup, and seamless service.</p>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="bg-white rounded-xl shadow-md p-6 border border-green-200 mt-10">
+      <h3 class="text-2xl font-bold text-green-800 mb-4">💡 Decoration & Lighting Prices</h3>
+      <p class="text-lg mb-2">✨ Decoration Packages: <span class="font-semibold">₹20,000 +</span></p>
+      <p class="text-sm text-yellow-700 bg-yellow-100 p-3 rounded-md border-l-4 border-yellow-500">
+        ⚠️ <strong>Note:</strong> Decoration and lighting prices may vary depending on whether the event is hosted at the lawn or in the hall, and based on the selected theme and scale of decor.
+      </p>
+    </section>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-12 space-y-4">
+      <p class="text-lg">Want a stunning decor for your big day?</p>
+      <a href="book.html" class="inline-block bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full font-semibold transition">
+        📅 Book Now
+      </a>
+    </div>
+
+    <!-- Back to Home -->
+    <div class="text-center mt-6">
+      <a href="home.html" class="text-blue-700 hover:underline">← Back to Home</a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-600 text-sm py-6">
+    © <?= date("Y") ?> Sagar Lawns. All rights reserved.
+  </footer>
+
+</body>
+</html>

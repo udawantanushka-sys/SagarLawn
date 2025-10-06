@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catering Services - Sagar Lawns</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to right, #f0fdf4, #fefce8);
+    }
+  </style>
+</head>
+<body class="text-gray-800 font-sans">
+
+  <!-- Header -->
+  <header class="bg-green-700 text-white p-6 text-center shadow-lg">
+    <h1 class="text-4xl font-bold">Sagar Lawns</h1>
+    <p class="text-lg mt-1">Catering Services</p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto py-10 px-6 space-y-12">
+
+    <!-- Intro Section -->
+    <section class="text-center space-y-4">
+      <h2 class="text-3xl font-bold text-green-800">🍽️ Premium Catering Services</h2>
+      <p class="text-lg">
+        Delight your guests with exceptional cuisine and professional service tailored for every event.
+      </p>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+      <img src="Images/food1.jpg" alt="Buffet Setup" class="rounded-xl shadow-md w-full h-48 object-cover">
+      <img src="Images/food3.webp" alt="Live Counter" class="rounded-xl shadow-md w-full h-48 object-cover">
+      <img src="Images/food2.jpg" alt="Serving Team" class="rounded-xl shadow-md w-full h-48 object-cover">
+      <img src="Images/food4.webp" alt="Food Variety" class="rounded-xl shadow-md w-full h-48 object-cover">
+    </section>
+
+    <!-- Features Section -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">Custom Menus</h3>
+        <p>Wide range of vegetarian and non-vegetarian options with customizable dishes for every culture and taste.</p>
+      </div>
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">Live Food Stations</h3>
+        <p>Interactive counters for chaat, desserts, grills, and more to elevate the guest experience.</p>
+      </div>
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">Hygiene & Quality</h3>
+        <p>All food is prepared in designated hygienic areas with strict quality control and fresh ingredients.</p>
+      </div>
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">Experienced Staff</h3>
+        <p>Professional and uniformed serving team ensuring smooth and elegant food service throughout your event.</p>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="bg-white rounded-xl shadow-md p-6 border border-green-200">
+      <h3 class="text-2xl font-bold text-green-800 mb-4">🍛 Catering Prices</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-green-100 p-4 rounded-lg text-center">
+          <h4 class="text-xl font-semibold text-green-700">Vegetarian</h4>
+          <p class="text-2xl font-bold mt-2">₹200 / person</p>
+          <ul class="list-disc mt-2 text-left pl-6">
+            <li>Wide veg menu options</li>
+            <li>South Indian, Punjabi, Gujarati & more</li>
+            <li>Includes salads, desserts, beverages</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-100 p-4 rounded-lg text-center">
+          <h4 class="text-xl font-semibold text-yellow-700">Non-Vegetarian</h4>
+          <p class="text-2xl font-bold mt-2">₹300 / person</p>
+          <ul class="list-disc mt-2 text-left pl-6">
+            <li>Chicken, Mutton, Fish dishes available</li>
+            <li>Mixed veg and non-veg buffet</li>
+            <li>Includes starters, desserts, drinks</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Note -->
+    <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md">
+      <p><strong>Note:</strong> No in-house food service. We provide space for caterers. Both veg and non-veg catering is permitted.</p>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center space-y-4 mt-10">
+      <p class="text-lg">Ready to impress your guests with our catering setup?</p>
+      <a href="book.html" class="inline-block bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full font-semibold transition">
+        📅 Book Now
+      </a>
+    </div>
+
+    <!-- Back to Home -->
+    <div class="text-center mt-6">
+      <a href="home.html" class="text-blue-700 hover:underline">← Back to Home</a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-600 text-sm py-6">
+    © <?= date("Y") ?> Sagar Lawns. All rights reserved.
+  </footer>
+
+</body>
+</html>

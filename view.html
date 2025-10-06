@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Guest Experiences</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-[#FFF7F1] text-[#070F2B]">
+  <div class="max-w-7xl mx-auto py-10 px-4">
+    <h1 class="text-4xl font-bold text-center mb-10">All Guest Experiences</h1>
+    <div id="testimonial-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Testimonials will be inserted here -->
+    </div>
+  </div>
+
+  <script>
+    fetch('fetch_testimonial.php')
+      .then(response => response.json())
+      .then(data => {
+        const container = document.getElementById('testimonial-container');
+
+        if (data.length === 0) {
+          container.innerHTML = "<p class='text-center col-span-3 text-lg'>No testimonials found.</p>";
+          return;
+        }
+
+        data.forEach(item => {
+          const stars = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+          const date = new Date(item.created_at).toLocaleDateString();
+
+          container.innerHTML += `
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden text-center p-6">
+              <h3 class="text-xl font-semibold mb-2">${item.name}</h3>
+              <p class="text-gray-600 text-sm mb-4">"${item.message}"</p>
+              <div class="text-yellow-400 text-lg mb-1">${stars}</div>
+              <p class="text-xs text-gray-400">Posted on ${date}</p>
+            </div>
+          `;
+        });
+      })
+      .catch(err => {
+        console.error("Error loading testimonials:", err);
+      });
+  </script>
+</body>
+</html>

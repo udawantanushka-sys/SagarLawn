@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sagar Lawns Payment Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f7f0e6] min-h-screen flex items-center justify-center px-6 py-10">
+  <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-10 space-y-8 text-center">
+    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800">Secure Your Booking</h1>
+
+    <!-- Advance Payment Message -->
+    <div class="bg-yellow-100 border border-yellow-300 text-yellow-800 text-sm md:text-base rounded-xl px-4 py-3">
+      <strong>Note:</strong> For advance booking, you must pay <strong>₹1000</strong>. 
+      If the correct amount is not paid, your booking will <u>not</u> be confirmed.
+    </div>
+
+    <p class="text-base md:text-lg text-gray-600 max-w-md mx-auto">
+      To confirm your Advanced booking, please pay <strong class="text-gray-800">₹1000</strong> by scanning the QR code or sending to the mobile number below.
+    </p>
+
+    <div class="flex flex-col items-center space-y-6">
+      <img src="QR.jpeg" alt="QR Code" class="w-56 h-56 object-contain rounded-xl border border-gray-300 shadow-sm"/>
+      <div class="text-gray-400 font-medium text-sm tracking-wide">OR</div>
+      <div class="text-center text-lg md:text-xl font-semibold text-gray-700">
+        Pay to:<br />
+        <a href="tel:+919403344150" class="text-blue-600 text-2xl font-bold underline hover:text-blue-800">+91 9403344150</a>
+      </div>
+    </div>
+
+    <form action="upload.php" method="POST" enctype="multipart/form-data" class="space-y-4 mt-6">
+      <input required type="text" name="name" placeholder="Your Name" class="w-full border p-3 rounded-xl"/>
+      <input required type="email" name="email" placeholder="Your Email" class="w-full border p-3 rounded-xl"/>
+      <input required type="file" name="receipt" accept="image/*" class="w-full"/>
+      <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-xl w-full text-lg font-semibold">
+        Upload Receipt
+      </button>
+    </form>
+
+    <div class="pt-4">
+      <button id="confirmBtn" class="w-full bg-green-600 hover:bg-green-700 text-white text-lg font-medium py-3 px-6 rounded-xl transition-all duration-300" disabled>
+        I Have Paid
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Enable confirm button only after upload
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('uploaded') === 'true') {
+      document.getElementById("confirmBtn").disabled = false;
+      document.getElementById("confirmBtn").addEventListener("click", function () {
+        window.location.href = "confirm.php";
+      });
+    }
+  </script>
+</body>
+</html>

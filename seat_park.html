@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Seating & Parking - Sagar Lawns</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to right, #fefce8, #f0fdf4);
+    }
+  </style>
+</head>
+<body class="text-gray-800 font-sans">
+
+  <!-- Header -->
+  <header class="bg-green-700 text-white p-6 text-center shadow-lg">
+    <h1 class="text-4xl font-bold">Sagar Lawns</h1>
+    <p class="text-lg mt-1">Seating & Parking Facilities</p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto py-10 px-6 space-y-10">
+
+    <!-- Intro -->
+    <section class="text-center space-y-4">
+      <h2 class="text-3xl font-bold text-green-800">🪑 Comfortable Seating & 🚗 Convenient Parking</h2>
+      <p class="text-lg max-w-3xl mx-auto">
+        Your guests deserve a smooth and enjoyable experience — from seamless arrival to relaxed seating. At Sagar Lawns, we provide both.
+      </p>
+    </section>
+
+
+    <!-- Image Gallery -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <img src="Images/seats.jpeg" alt="Seating arrangement" class="rounded-xl shadow-md object-cover h-64 w-full">
+      <img src="Images/parking.jpeg" alt="Parking space" class="rounded-xl shadow-md object-cover h-64 w-full">
+    </section>
+
+    <!-- Details Section -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">Elegant Seating Setup</h3>
+        <p>Flexible seating arrangements with decorated chairs, round tables, and stage-view options available for different types of events.</p>
+      </div>
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">Ample Parking Area</h3>
+        <p>Dedicated and secure parking space that can accommodate a large number of vehicles with proper lighting and markings.</p>
+      </div>
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">Accessibility</h3>
+        <p>The seating area is wheelchair accessible, and the parking lot is located close to the main entrance for maximum convenience.</p>
+      </div>
+      <div class="bg-white rounded-xl border shadow-sm p-6">
+        <h3 class="text-xl font-semibold text-green-700">On-Site Assistance</h3>
+        <p>Our team assists guests with parking and seating arrangements to ensure a smooth experience throughout your event.</p>
+      </div>
+    </section>
+
+     <!-- Info Note -->
+     <section class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded-md text-center">
+      <p><strong>Note:</strong> Seating arrangements and parking facilities are included at <span class="font-semibold">no additional cost</span>.</p>
+    </section>
+
+    <!-- CTA -->
+    <div class="text-center mt-12 space-y-4">
+      <p class="text-lg">Want to make your event seamless from arrival to farewell?</p>
+      <a href="book.html" class="inline-block bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full font-semibold transition">
+        📅 Book Now
+      </a>
+    </div>
+
+    <!-- Back to Home -->
+    <div class="text-center mt-6">
+      <a href="home.html" class="text-blue-700 hover:underline">← Back to Home</a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-600 text-sm py-6">
+    © <?= date("Y") ?> Sagar Lawns. All rights reserved.
+  </footer>
+
+</body>
+</html>

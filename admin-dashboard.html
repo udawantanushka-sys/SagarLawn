@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard | Sagar Lawns</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f1f3f6;
+    }
+
+    h1 {
+      color: #031b4e;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background-color: #001f54;
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-container img {
+      height: 40px;
+      width: 40px;
+      object-fit: contain;
+      background: transparent;
+      border-radius: 8px; /* optional: make it rounded or circular with 50% */
+    }
+
+    .logo-container h2 {
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .logout-btn-top {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .logout-btn-top:hover {
+      background: linear-gradient(135deg, #ff1e56, #ff2e2e);
+    }
+
+    .sidebar {
+      width: 220px;
+      background: linear-gradient(to bottom, #031b4e, #052659);
+      color: white;
+      height: 100vh;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      padding-top: 20px;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      padding: 15px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 15px;
+      transition: background-color 0.3s;
+    }
+
+    .sidebar ul li.active,
+    .sidebar ul li:hover {
+      background-color: #274f9c;
+      border-left: 4px solid #00bcd4;
+      font-weight: bold;
+    }
+
+    .main-content {
+      margin-left: 220px;
+      padding: 20px;
+      padding-top: 80px;
+    }
+
+    .tab-content {
+      display: none;
+      opacity: 0;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+      opacity: 1;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #feedback-list .feedback-entry {
+      padding: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      background-color: white;
+      transition: box-shadow 0.3s ease;
+    }
+
+    #feedback-list .feedback-entry:hover {
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    button {
+      transition: all 0.3s ease;
+    }
+
+    @media screen and (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+        height: auto;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding-top: 20px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        height: auto;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo-container">
+      <img src="assets/Logo.png" alt="Sagar Lawns Logo" />
+      <h2>Sagar Lawns</h2>
+    </div>
+    <a href="logout.html" class="logout-btn-top">Logout</a>
+  </div>
+
+  <div class="sidebar">
+    <ul>
+      <li class="tab-btn active" onclick="showTab('dashboard', event)">🏠 Dashboard</li>
+      <li class="tab-btn" onclick="showTab('bookings', event)"> 🔖  Bookings</li>
+      <li class="tab-btn" onclick="showTab('payments', event)">💳 Payments</li>
+      <li class="tab-btn" onclick="showTab('feedbacks', event)">📋 Feedbacks</li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="tab-content active" id="dashboard">
+      <h1 style="text-align: center; font-size: 28px;">Welcome to Admin Dashboard</h1>
+      <div style="text-align: center; margin-top: 20px;">
+        <img src="Images/background.png" alt="Admin Dashboard Illustration" style="max-width: 1000px; width: 100%; height: auto; border-radius: 8px;" />
+      </div>
+    </div>
+
+
+
+
+    <div class="tab-content" id="bookings">
+      <div class="booking-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <input
+          type="text"
+          id="searchInput"
+          onkeyup="filterTable()"
+          placeholder="Search Bookings..."
+          style="flex-grow: 1; padding: 14px 20px; font-size: 18px; border-radius: 30px; border: none; outline: none; background-color: #e2e8f0; color: #333; margin-right: 10px;"
+        />
+
+        
+
+        <button onclick="exportTableToExcel()" title="Download Excel" style="background-color: #00c853; padding: 10px 16px; border-radius: 50%; border: none; cursor: pointer;">
+          ⬇️
+        </button>
+      </div>
+
+      <table id="bookingTable" class="styled-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer Name</th>
+            <th>Email</th>
+            <th>Phone No</th>
+            <th>Type of Event</th>
+            <th>Guest Count</th>
+            <th>Decoration Theme</th>
+            <th>Food</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="bookingData"></tbody>
+      </table>
+    </div>
+
+
+
+
+    <div class="tab-content" id="payments">
+      <h1>Payment Section</h1>
+    </div>
+    <script src="payments.js"></script>
+
+
+
+
+    <div class="tab-content" id="feedbacks">
+      <div class="feedback-section" style="padding: 40px; font-family: 'Segoe UI', sans-serif; background: #f1f5f9; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin: 30px auto; max-width: 900px;">
+        <h1 style="color: #0c1e4a; font-size: 32px; margin-bottom: 12px;">📋 Feedback Overview</h1>
+        <p style="color: #374151; font-size: 15px; margin-bottom: 20px;">
+          Below is a detailed table of customer feedback statistics. Use the filter to view specific ratings, or click to explore all user-submitted experiences.
+        </p>
+        <a href="admin_view.html" style="color: #4f46e5; text-decoration: none; font-weight: 600; margin-bottom: 20px; display: inline-block;">
+          👤 View All Experiences
+        </a>
+        <div class="filter-section" style="margin: 20px 0; display: flex; align-items: center; gap: 10px;">
+          <label for="ratingFilter" style="font-weight: 500; color: #111827;">Filter by Rating:</label>
+          <select id="ratingFilter" style="padding: 8px 14px; font-size: 14px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff;">
+            <option value="All">All</option>
+            <option value="5">5 ⭐</option>
+            <option value="4">4 ⭐</option>
+            <option value="3">3 ⭐</option>
+            <option value="2">2 ⭐</option>
+            <option value="1">1 ⭐</option>
+          </select>
+        </div>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 10px; background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);">
+          <thead style="background-color: #1e3a8a; color: white;">
+            <tr>
+              <th style="padding: 16px; text-align: left; font-size: 15px;">📊 Metric</th>
+              <th style="padding: 16px; text-align: left; font-size: 15px;">📈 Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background-color: #f9fafb;">
+              <td style="padding: 16px; font-weight: 500;">📮 Total Feedbacks</td>
+              <td id="total-feedbacks" style="padding: 16px;">0</td>
+            </tr>
+            <tr>
+              <td style="padding: 16px; font-weight: 500;">⭐ Average Rating</td>
+              <td id="avg-rating" style="padding: 16px;">N/A</td>
+            </tr>
+            <tr style="background-color: #f9fafb;">
+              <td style="padding: 16px; font-weight: 500;">💬 Ratings Count</td>
+              <td id="ratings-count" style="padding: 16px;">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <script src="feedback.js"></script>
+  </div>
+
+  <script>
+    function showTab(tabId, event) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+
+      if (tabId === "feedbacks") {
+        if (!document.getElementById("feedback-script-loaded")) {
+          const script = document.createElement("script");
+          script.src = "feedback.js";
+          script.id = "feedback-script-loaded";
+          document.body.appendChild(script);
+        }
+      }
+
+    }
+
+    // Function to export the table data to Excel
+function exportTableToExcel() {
+    var table = document.getElementById("bookingTable");
+    var wb = XLSX.utils.table_to_book(table, { sheet: "Bookings" });
+    XLSX.writeFile(wb, "bookings_data.xlsx");
+  }
+  
+  // Function to load bookings from the server
+  function loadBookings() {
+    fetch("fetch_bookings.php")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("bookingData").innerHTML = data;
+      })
+      .catch(error => {
+        console.error("Error loading bookings:", error);
+      });
+  }
+  
+  // Function to confirm a booking
+  function confirmBooking(btn, id) {
+    if (confirm("Are you sure you want to confirm this booking?")) {
+      fetch('confirm_booking.php?id=' + id)
+        .then(response => response.text())
+        .then(data => {
+          if (data.trim() === 'success') {
+            const row = btn.closest("tr");
+            const statusCell = row.querySelector(".status");
+            statusCell.textContent = "Confirmed";
+            btn.disabled = true;
+            btn.textContent = "Confirmed";
+            btn.style.backgroundColor = "gray";
+          } else {
+            alert("Error confirming booking.");
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert("Something went wrong!");
+        });
+    }
+  }
+  
+  // Function to delete a booking
+  function deleteBooking(id, btn) {
+    if (confirm("Are you sure you want to delete this booking?")) {
+      fetch("delete_booking.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `id=${id}`
+      })
+      .then(res => res.text())
+      .then(data => {
+        if (data === "success") {
+          btn.closest("tr").remove();
+          alert("Booking deleted.");
+        } else {
+          alert("Error deleting booking.");
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert("Something went wrong!");
+      });
+    }
+  }
+  
+  // Function to edit a booking
+  function editBooking(id) {
+    window.location.href = 'edit_booking.php?id=' + id;
+  }
+  
+  // Function to switch between tabs
+  function showTab(tabId) {
+    document.querySelectorAll(".tab-content").forEach(tab => {
+      tab.classList.remove("active");
+    });
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
+  
+    document.getElementById(tabId).classList.add("active");
+    document.querySelector(`.tab-btn[onclick="showTab('${tabId}')"]`).classList.add("active");
+  
+    if (tabId === "bookings") {
+      loadBookings(); // Load bookings only when the Bookings tab is clicked
+    }
+  }
+  
+  // Function to filter table rows based on search input
+  function filterTable() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.getElementById("bookingData").getElementsByTagName("tr");
+  
+    for (let row of rows) {
+      let cells = row.getElementsByTagName("td");
+      let found = false;
+  
+      for (let cell of cells) {
+        if (cell.innerText.toLowerCase().includes(input)) {
+          found = true;
+          break;
+        }
+      }
+  
+      row.style.display = found ? "" : "none";
+    }
+  }
+  
+  // Initial call to load bookings when page is ready
+  document.addEventListener("DOMContentLoaded", loadBookings);
+  
+  </script>
+
+</body>
+</html>

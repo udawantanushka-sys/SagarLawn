@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Experiences | Admin</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+    }
+
+    h1 {
+      text-align: center;
+      color: #031b4e;
+      margin-bottom: 30px;
+    }
+
+    .testimonial-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .testimonial-card {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 300px;
+      flex: 1 1 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .testimonial-header {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #031b4e;
+    }
+
+    .testimonial-message {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-rating {
+      color: #ffc107;
+      margin-bottom: 8px;
+    }
+
+    .testimonial-date {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 8px;
+    }
+
+    .testimonial-media {
+      margin-top: 10px;
+      max-height: 180px;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .testimonial-media img, .testimonial-media video {
+      max-width: 100%;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>All User Experiences</h1>
+  <div class="testimonial-container" id="testimonial-list">
+    <p>Loading testimonials...</p>
+  </div>
+
+  <script>
+    fetch("fetch_testimonial.php")
+      .then(response => response.json())
+      .then(data => {
+        const container = document.getElementById("testimonial-list");
+        container.innerHTML = "";
+
+        if (!Array.isArray(data) || data.length === 0) {
+          container.innerHTML = "<p>No testimonials found.</p>";
+          return;
+        }
+
+        data.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "testimonial-card";
+
+          const stars = "⭐".repeat(item.rating ?? 0);
+          const mediaHTML = item.media 
+            ? (item.media.endsWith(".mp4") 
+                ? `<video controls><source src="${item.media}" type="video/mp4"></video>`
+                : `<img src="${item.media}" alt="Media">`)
+            : '';
+
+          card.innerHTML = `
+            <div class="testimonial-header">${item.name ?? 'Anonymous'}</div>
+            <div class="testimonial-rating">${stars}</div>
+            <div class="testimonial-message">${item.message ?? 'No message provided.'}</div>
+            <div class="testimonial-date">Posted on: ${item.created_at ?? 'N/A'}</div>
+            <div class="testimonial-media">${mediaHTML}</div>
+          `;
+
+          container.appendChild(card);
+        });
+      })
+      .catch(error => {
+        document.getElementById("testimonial-list").innerHTML = 
+          `<p>Error loading testimonials: ${error.message}</p>`;
+      });
+  </script>
+
+</body>
+</html>
