@@ -8,7 +8,7 @@ $user = "root";
 $pass = "";
 
 // Connect to MySQL
-$conn = new mysqli($host, $user, $pass, $db);
+$conn = new mysqli($host, $user, $pass, $db , 3308);
 
 // Check connection
 if ($conn->connect_error) {

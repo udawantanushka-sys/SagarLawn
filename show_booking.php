@@ -88,7 +88,7 @@
     </thead>
     <tbody>
       <?php
-      $conn = new mysqli("localhost", "root", "", "sagarlawns");
+      $conn = new mysqli("localhost", "root", "", "sagarlawns" , 3308);
       if ($conn->connect_error) {
         die("Connection failed: " . $conn->connect_error);
       }

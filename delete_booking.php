@@ -4,7 +4,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 // Connect to the database
-$conn = new mysqli("localhost", "root", "", "sagarlawns");
+$conn = new mysqli("localhost", "root", "", "sagarlawns" , 3308);
 
 // Check connection
 if ($conn->connect_error) {

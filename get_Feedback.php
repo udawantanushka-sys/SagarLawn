@@ -7,7 +7,7 @@ $user = "root";
 $password = "";
 $dbname = "sagarlawns";
 
-$conn = new mysqli($host, $user, $password, $dbname);
+$conn = new mysqli($host, $user, $password, $dbname , 3308);
 
 if ($conn->connect_error) {
   http_response_code(500);

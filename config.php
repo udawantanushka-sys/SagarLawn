@@ -7,7 +7,7 @@ $password = ""; // default for XAMPP
 $database = "sagarlawns";
 
 // Create connection
-$conn = new mysqli($servername, $username, $password, $database);
+$conn = new mysqli($servername, $username, $password, $database , 3308);
 
 // Check connection
 if ($conn->connect_error) {

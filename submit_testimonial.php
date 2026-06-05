@@ -5,7 +5,7 @@ $pass = "";
 $dbname = "sagarlawns";
 
 // Create DB connection
-$conn = new mysqli($host, $user, $pass, $dbname);
+$conn = new mysqli($host, $user, $pass, $dbname , 3308);
 if ($conn->connect_error) {
   die("Connection failed: " . $conn->connect_error);
 }
